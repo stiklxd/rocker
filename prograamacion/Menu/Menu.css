@@ -1,0 +1,125 @@
+/* ========== Fuentes y base (no tocar colores) ========== */
+@import url('https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Rock Salt', cursive;
+    background: url('Fondo_oscuro_grunge.png') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+
+header {
+    padding: 20px;
+}
+
+.logo {
+    width: 150px;
+}
+
+/* Título MENÚ: se mantiene exactamente como lo tenías */
+.titulo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 50px;
+    color: red;
+    letter-spacing: 2px; /* separación entre letras */
+    text-align: center;
+}
+
+/* ========== GRID PARA LOS BOTONES (cuadrículas) ========== */
+/* Usamos grid de 2 columnas; los items quedan centrados en cada columna.
+   El quinto item (último) ocupa ambas columnas y queda centrado (como en tu ejemplo). */
+.menu-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;      /* dos columnas iguales */
+    gap: 40px 60px;                      /* row-gap column-gap  -> ajustable */
+    max-width: 1100px;                   /* ancho total de la zona de botones */
+    margin: 50px auto;                   /* centra el grid en la página */
+    padding: 10px 20px;
+    justify-items: center;               /* centra cada cuadro dentro de su columna */
+    align-items: center;
+}
+
+/* Cada cuadro (botón) */
+.menu-item {
+    display: flex;                       /* para poder alinear imagen + texto si agregas foto */
+    align-items: center;
+    justify-content: center;
+    gap: 18px;                           /* separación entre imagen y texto si la hay */
+    width: 460px;                        /* ancho fijo para crear los "cuadrículas" grandes */
+    max-width: 90%;                      /* móvil: no salga del viewport */
+    padding: 36px 28px;                  /* mayor altura / grosor visual */
+    background: rgba(0, 0, 0, 0.8);      /* mismo fondo oscuro */
+    border: 2px solid red;               /* mismo borde rojo */
+    border-radius: 12px;                 /* esquinas redondeadas */
+    color: white;
+    text-decoration: none;
+    font-size: 1.9rem;                   /* texto más grande */
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    box-sizing: border-box;
+    min-height: 130px;                   /* altura mínima para que las fotos no aplasten el cuadro */
+    cursor: pointer;
+}
+
+/* Hover: conserva tu efecto (solo ajusté la transformación para que sea sutil) */
+.menu-item:hover {
+    background: red;
+    color: black;
+    transform: scale(1.03);
+}
+
+/* El último elemento (5º) ocupa ambas columnas y queda centrado */
+.menu-item:last-child {
+    grid-column: 1 / -1;                 /* ocupa desde la primera hasta la última columna */
+    width: min(60%, 580px);              /* más ancho que los demás pero centrado */
+    justify-self: center;
+}
+
+/* ========== Estilos para imágenes dentro de cada cuadro ==========
+   Si vas a poner una foto del producto dentro del <a class="menu-item">,
+   usa esta estructura (ejemplo en HTML más abajo). */
+.menu-item img {
+    width: 160px;               /* tamaño de la miniatura dentro del cuadro (ajustable) */
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;             /* que la imagen no reduzca su tamaño */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+/* texto (si usas <span> para separar la etiqueta) */
+.menu-item .label {
+    display: inline-block;
+    font-size: 1.9rem;
+    line-height: 1;
+    font-family: 'Rock Salt', cursive; /* mantiene tu tipografía actual */
+}
+
+/* ========== Responsive: en pantallas chicas pasa a UNA columna ==========
+   Así mantienes buena legibilidad en móviles. */
+@media (max-width: 880px) {
+    .menu-container {
+        grid-template-columns: 1fr;  /* una columna */
+        gap: 20px;
+        padding: 12px;
+    }
+
+    .menu-item {
+        width: 92%;
+        padding: 26px 18px;
+        font-size: 1.6rem;
+        min-height: 110px;
+    }
+
+    .menu-item:last-child {
+        grid-column: auto;
+        width: 92%;
+    }
+
+    .menu-item img {
+        width: 120px;
+        height: 80px;
+    }
+}

@@ -1,0 +1,125 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 1rem;
+  background-color: #000;
+}
+
+.titulo-principal {
+  font-family: 'Rock Salt', cursive;
+  font-size: 2.5rem;
+  color: white;
+}
+
+.neon-text {
+  color: #ff1e56;
+  text-shadow: 0 0 5px #ff1e56, 0 0 10px #ff1e56, 0 0 20px #ff1e56, 0 0 40px #ff1e56;
+  animation: neon-blink 1.5s infinite alternate;
+}
+
+@keyframes neon-blink {
+  0%, 100% { opacity: 1; text-shadow: 0 0 5px #ff1e56, 0 0 10px #ff1e56, 0 0 20px #ff1e56, 0 0 40px #ff1e56; }
+  50% { opacity: 0.6; text-shadow: none; }
+}
+
+nav { margin-top: 0.5rem; }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 0.8rem;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.activo {
+  color: #ff1e56;
+}
+
+.subtitulo {
+  text-align: center;
+  margin: 1.5rem 0;
+  color: #ffcc00;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 2rem;
+  padding: 0 1rem;
+}
+
+.contact-info, .contact-map {
+  flex: 1 1 300px;
+  background: #222;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+.contact-info h3,
+.contact-form h3 {
+  color: #ffcc00;
+  margin-top: 0;
+}
+
+.contact-info p {
+  margin: 0.5rem 0;
+}
+
+.contact-form {
+  margin: 2rem 1rem;
+  text-align: center;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  height: 120px;
+}
+
+.contact-form button {
+  padding: 0.8rem;
+  background: #ff1e56;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background: #e0154a;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #000;
+  margin-top: 2rem;
+}
